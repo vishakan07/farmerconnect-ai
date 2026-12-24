@@ -116,7 +116,10 @@ Free-tier notes: Render's filesystem is ephemeral, so the SQLite database resets
 ### Option B — Cloudflare Quick Tunnel (temporary URL from this machine)
 
 ```powershell
-# with the local server running on port 8000
+# one command: starts the API if needed, opens a tunnel, prints the public URL
+.\infra\start-public.ps1
+
+# or manually, with the local server already running on port 8000
 .\infra\cloudflared.exe tunnel --url http://127.0.0.1:8000
 ```
 
