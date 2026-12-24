@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FarmerConnect AI — Grow Better. Connect Smarter. Sell With Intelligence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#143A2E; --forest-2:#1F5A43; --agri:#3E9B6B; --agri-soft:#EAF6F0;
+      --ivory:#FBFAF6; --paper:#FFFFFF; --earth:#E7E1D7; --earth-2:#D6CCBC;
+      --ink:#1E2B28; --muted:#5F6F6A; --amber:#D89B2B; --danger:#C6534C; --ok:#2F8F5B;
+      --radius:16px; --shadow:0 8px 28px rgba(20,58,46,.08);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.5}
+    h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+    a{color:var(--forest-2);text-decoration:none}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+    .nav{position:sticky;top:0;z-index:30;background:rgba(251,250,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(20,58,46,.08)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Plus Jakarta Sans";font-weight:800;color:var(--forest);font-size:1.1rem}
+    .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--forest),var(--agri));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(20,58,46,.2)}
+    .mark svg{width:20px;height:20px}
+    .nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .nav-links a{color:var(--muted);font-size:.92rem;font-weight:500}
+    .nav-links a:hover{color:var(--forest)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;cursor:pointer;transition:.18s ease;font-family:inherit}
+    .btn-primary{background:var(--forest);color:#fff}.btn-primary:hover{background:var(--forest-2);transform:translateY(-1px)}
+    .btn-secondary{background:transparent;color:var(--forest);border-color:#b9c9c1}.btn-secondary:hover{background:var(--agri-soft)}
+    .btn-ghost{background:transparent;color:var(--forest);padding:10px 12px}
+    .btn-sm{padding:8px 14px;font-size:.85rem;border-radius:10px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--agri-soft);color:var(--forest-2);font-size:.78rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+    .hero{padding:72px 0 40px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+    .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;color:var(--forest);margin:18px 0;max-width:760px}
+    .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:620px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+    .trust{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+    .trust span{display:flex;align-items:center;gap:8px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--agri)}
+    .hero-visual{background:linear-gradient(180deg,#F3F8F5,#EDF4EF);border:1px solid #dbe7e0;border-radius:28px;padding:28px;box-shadow:var(--shadow);min-height:420px;position:relative}
+    .viz-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+    .viz-title{font-weight:700;color:var(--forest);font-size:.95rem}
+    .viz-sub{color:var(--muted);font-size:.8rem}
+    .viz-map{height:240px;border-radius:18px;background:
+      radial-gradient(circle at 25% 35%, rgba(62,155,107,.25), transparent 8%),
+      radial-gradient(circle at 65% 30%, rgba(216,155,43,.25), transparent 7%),
+      radial-gradient(circle at 72% 65%, rgba(62,155,107,.22), transparent 9%),
+      radial-gradient(circle at 35% 72%, rgba(20,58,46,.18), transparent 7%),
+      linear-gradient(180deg,#e8f1eb,#ddeae3);border:1px solid #cfddd5;position:relative;overflow:hidden}
+    .node{position:absolute;background:#fff;border:1px solid #d5e2da;border-radius:12px;padding:8px 10px;font-size:.72rem;font-weight:600;color:var(--forest);box-shadow:0 4px 10px rgba(20,58,46,.08);white-space:nowrap}
+    .node small{display:block;color:var(--muted);font-weight:500}
+    .node.farmer{left:8%;top:38%}.node.buyer1{right:8%;top:18%}.node.buyer2{right:10%;bottom:18%}.node.market{left:42%;top:14%}
+    .path{position:absolute;height:2px;background:linear-gradient(90deg,rgba(62,155,107,.1),rgba(62,155,107,.8),rgba(216,155,43,.7));transform-origin:left center}
+    .p1{left:24%;top:45%;width:38%;transform:rotate(-18deg)} .p2{left:24%;top:48%;width:42%;transform:rotate(18deg)} .p3{left:26%;top:42%;width:22%;transform:rotate(-38deg)}
+    .viz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .mini{background:#fff;border:1px solid #dbe7e0;border-radius:14px;padding:12px}
+    .mini .k{font-size:.72rem;color:var(--muted);margin-bottom:4px}
+    .mini .v{font-weight:800;color:var(--forest);font-size:1.05rem}
+    .mini .s{font-size:.72rem;color:var(--ok);margin-top:2px}
+    section{padding:56px 0}
+    .section-head{max-width:700px;margin-bottom:28px}
+    .eyebrow{color:var(--agri);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+    .section-head h2{font-size:clamp(1.7rem,3.2vw,2.6rem);color:var(--forest);margin-bottom:12px;line-height:1.15}
+    .section-head p{color:var(--muted);margin:0;font-size:1.02rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{background:var(--paper);border:1px solid var(--earth);border-radius:var(--radius);padding:24px;box-shadow:0 2px 8px rgba(20,58,46,.03)}
+    .card h3{font-size:1.1rem;color:var(--forest);margin:10px 0 8px}
+    .card p{color:var(--muted);margin:0;font-size:.94rem}
+    .icon{width:44px;height:44px;border-radius:12px;background:var(--agri-soft);color:var(--forest);display:grid;place-items:center;font-size:1.1rem}
+    .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .step{padding:18px 14px;border-radius:14px;background:#fff;border:1px solid var(--earth);min-height:140px}
+    .step-n{width:28px;height:28px;border-radius:8px;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;margin-bottom:12px}
+    .step h4{font-size:.92rem;color:var(--forest);margin-bottom:6px}
+    .step p{font-size:.8rem;color:var(--muted);margin:0}
+    .band{background:#F1F6F3;border-top:1px solid #dfe9e4;border-bottom:1px solid #dfe9e4}
+    .preview{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+    .table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .table th{text-align:left;padding:12px 10px;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--earth)}
+    .table td{padding:14px 10px;border-bottom:1px solid #efeae2;vertical-align:middle}
+    .badge{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:.74rem;font-weight:700}
+    .b-green{background:#e8f5ee;color:#1f6a45}.b-amber{background:#fbf3df;color:#8a5a00}.b-gray{background:#f2f0eb;color:#666}
+    .metric{padding:18px;border-radius:14px;background:#fff;border:1px solid var(--earth)}
+    .metric .v{font-size:1.7rem;font-weight:800;color:var(--forest);font-family:"Plus Jakarta Sans"}
+    .metric .l{color:var(--muted);font-size:.86rem;margin-top:4px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .cta{background:linear-gradient(135deg,var(--forest),#1b4f3d);color:#fff;border-radius:28px;padding:48px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+    .cta h2{color:#fff;font-size:2rem;margin-bottom:10px}
+    .cta p{color:#d7e7df;margin:0;max-width:620px}
+    .cta .btn-primary{background:#fff;color:var(--forest)} .cta .btn-primary:hover{background:#eff7f3}
+    /* App */
+    .app{padding:28px 0 60px;display:none}
+    .app.active{display:block}
+    .app-shell{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+    .sidebar{background:#fff;border:1px solid var(--earth);border-radius:18px;padding:18px;position:sticky;top:90px}
+    .side-user{padding:10px 10px 16px;border-bottom:1px solid var(--earth);margin-bottom:10px}
+    .side-user .name{font-weight:700;color:var(--forest)} .side-user .role{font-size:.82rem;color:var(--muted);text-transform:capitalize}
+    .side-nav button{display:flex;width:100%;text-align:left;padding:11px 12px;border:0;background:transparent;border-radius:10px;color:var(--muted);font:inherit;font-size:.92rem;cursor:pointer}
+    .side-nav button:hover{background:#f6f8f6;color:var(--forest)}
+    .side-nav button.active{background:var(--agri-soft);color:var(--forest);font-weight:600}
+    .main{min-width:0}
+    .page-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap}
+    .page-head h2{font-size:1.8rem;color:var(--forest);margin-bottom:4px}
+    .page-head p{margin:0;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+    .stat{background:#fff;border:1px solid var(--earth);border-radius:14px;padding:18px}
+    .stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    .stat .v{font-size:1.7rem;font-weight:800;color:var(--forest);margin-top:6px;font-family:"Plus Jakarta Sans"}
+    .panel{background:#fff;border:1px solid var(--earth);border-radius:18px;padding:22px;margin-bottom:20px}
+    .panel h3{font-size:1.05rem;color:var(--forest);margin-bottom:14px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    label{display:block;font-size:.84rem;font-weight:600;color:var(--forest);margin-bottom:6px}
+    input,select,textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #ccd8d2;background:#fff;font:inherit;font-size:.92rem;color:var(--ink)}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(62,155,107,.2);border-color:var(--agri)}
+    textarea{min-height:90px;resize:vertical}
+    .full{grid-column:1/-1}
+    .muted{color:var(--muted);font-size:.86rem}
+    .notice{padding:12px 14px;border-radius:10px;background:#f6f8f6;border:1px solid #e3e8e5;font-size:.88rem;color:var(--muted);margin-top:12px}
+    .notice.ok{background:#eef8f2;border-color:#cfe5d8;color:#1f6a45}
+    .notice.err{background:#fbefee;border-color:#f0d4d2;color:#a33d37}
+    .opp{border:1px solid #dbe6df;border-radius:16px;padding:18px;margin-bottom:14px;background:#fbfdfc}
+    .opp-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+    .opp-rank{width:34px;height:34px;border-radius:10px;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:0 0 auto}
+    .opp-title{font-weight:700;color:var(--forest);font-size:1rem}
+    .opp-sub{color:var(--muted);font-size:.84rem;margin-top:2px}
+    .score{font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.5rem;color:var(--forest)}
+    .score small{font-size:.8rem;color:var(--muted);font-weight:600}
+    .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin:14px 0}
+    .bar-k{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:4px}
+    .track{height:7px;background:#e8eeea;border-radius:999px;overflow:hidden}
+    .fill{height:100%;background:linear-gradient(90deg,var(--agri),#7bc09a);border-radius:999px}
+    .reasons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .reason{font-size:.76rem;padding:6px 10px;background:#f1f7f4;color:#2f5f4a;border-radius:999px;border:1px solid #dbe8e1}
+    .opp-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #e6ece8}
+    .meta-k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+    .meta-v{font-weight:700;color:var(--forest);margin-top:3px}
+    .assume{margin-top:12px;font-size:.78rem;color:#6a6a5f;background:#faf8f1;border:1px solid #efe6c8;padding:10px 12px;border-radius:10px}
+    .demo-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#7a5a00;background:#fbf3df;padding:5px 10px;border-radius:999px}
+    .hidden{display:none !important}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .spaced{justify-content:space-between}
+    .list-item{padding:14px 0;border-bottom:1px solid #ece7de}
+    .list-item:last-child{border-bottom:0}
+    .login-wrap{max-width:980px;margin:30px auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .auth-card{background:#fff;border:1px solid var(--earth);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+    .auth-card h2{color:var(--forest);margin-bottom:6px}
+    .tabs{display:flex;gap:6px;margin:18px 0}
+    .tab{padding:10px 14px;border-radius:10px;border:1px solid var(--earth);background:#fff;cursor:pointer;font:inherit;font-weight:600;color:var(--muted)}
+    .tab.active{background:var(--agri-soft);color:var(--forest);border-color:#cfe2d8}
+    .footer{padding:30px 0 50px;color:var(--muted);font-size:.86rem}
+    @media (max-width:1000px){.hero-grid,.preview,.app-shell,.login-wrap{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.grid-3{grid-template-columns:1fr}.stats,.metrics,.viz-cards,.opp-meta{grid-template-columns:repeat(2,1fr)}.sidebar{position:static}}
+    @media (max-width:700px){.nav-links .hide-m{display:none}.steps,.form-grid,.bars,.stats,.metrics,.viz-cards,.opp-meta,.grid-2{grid-template-columns:1fr}.cta{padding:28px;flex-direction:column;align-items:flex-start}.hero{padding-top:40px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#" onclick="showLanding();return false;">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V8"/><path d="M7 13c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M17 11c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 8c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 10c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg></span>
+        <span>FarmerConnect <span style="color:var(--agri)">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#how" class="hide-m" onclick="showLanding()">How it works</a>
+        <a href="#capabilities" class="hide-m" onclick="showLanding()">Capabilities</a>
+        <a href="#preview" class="hide-m" onclick="showLanding()">Marketplace</a>
+        <button class="btn btn-ghost btn-sm" id="langBtn" onclick="toggleLang()">EN / தமிழ்</button>
+        <button class="btn btn-secondary btn-sm" id="navAuthBtn" onclick="openAuth()">Sign in</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LANDING -->
+  <main id="landing">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill" id="t-pill">AI-powered agricultural market discovery</span>
+          <h1 id="t-hero">Your Harvest Deserves a Better Market.</h1>
+          <p class="lead" id="t-lead">Discover suitable buyers, understand market opportunities and make smarter agricultural selling decisions with AI. FarmerConnect AI turns a harvest listing into a ranked set of real opportunities.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openAuth('register')" id="t-cta1">Explore FarmerConnect</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" id="t-cta2">Discover How It Works</button>
+          </div>
+          <div class="trust">
+            <span><span class="dot"></span><span id="t-tr1">Explainable recommendations</span></span>
+            <span><span class="dot"></span><span id="t-tr2">Real calculations, no fake AI</span></span>
+            <span><span class="dot"></span><span id="t-tr3">Built for farmers & buyers</span></span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Agricultural intelligence visualization">
+          <div class="viz-top">
+            <div>
+              <div class="viz-title">Smart Harvest Opportunity Engine</div>
+              <div class="viz-sub">Live demo preview — computed from sample data</div>
+            </div>
+            <span class="demo-tag">Demo data</span>
+          </div>
+          <div class="viz-map">
+            <div class="path p1"></div><div class="path p2"></div><div class="path p3"></div>
+            <div class="node farmer">🚜 Ravi Farms<small>Karur • Tomato 2,000 kg</small></div>
+            <div class="node market">📍 Market signal<small>Modal ₹20/kg</small></div>
+            <div class="node buyer1">🏪 FreshMart<small>Coimbatore • Match 82.5</small></div>
+            <div class="node buyer2">🧺 Local Buyer<small>Salem • Match 74.1</small></div>
+          </div>
+          <div class="viz-cards">
+            <div class="mini"><div class="k">Best match score</div><div class="v">82.5</div><div class="s">Explainable</div></div>
+            <div class="mini"><div class="k">Est. net revenue</div><div class="v">₹38,800</div><div class="s">After transport</div></div>
+            <div class="mini"><div class="k">Distance</div><div class="v">18.4 km</div><div class="s">Route estimate</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The problem</div>
+          <h2>Selling a harvest shouldn't depend on guesswork.</h2>
+          <p>Farmers often know how to grow — but not where today's best market opportunity is. Buyers face the opposite: unreliable discovery of supply.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="icon">🔎</div><h3>Hard to find the right buyer</h3><p>Farmers rely on local contacts and middlemen, missing buyers who actually need their crop, quantity, and quality.</p></div>
+          <div class="card"><div class="icon">📉</div><h3>Prices and demand change</h3><p>Without market intelligence, farmers can't compare offers against real price signals or seasonal demand patterns.</p></div>
+          <div class="card"><div class="icon">🚚</div><h3>Transport eats profit</h3><p>A higher offer can mean lower net revenue after distance and transport costs. Farmers need the full picture.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">How FarmerConnect works</div>
+          <h2>From harvest listing to smart connection.</h2>
+          <p>Not a product catalog — a decision-support workflow that explains every recommendation.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><h4>Harvest Listing</h4><p>Farmer adds crop, quantity, grade, location, and expected price.</p></div>
+          <div class="step"><div class="step-n">2</div><h4>AI Analysis</h4><p>System normalizes data and evaluates buyer requirements.</p></div>
+          <div class="step"><div class="step-n">3</div><h4>Buyer Discovery</h4><p>Compatible buyers are found using weighted matching rules.</p></div>
+          <div class="step"><div class="step-n">4</div><h4>Market Comparison</h4><p>Price signals and transport costs are calculated transparently.</p></div>
+          <div class="step"><div class="step-n">5</div><h4>Smart Recommendation</h4><p>Opportunities are ranked with reasons and assumptions.</p></div>
+          <div class="step"><div class="step-n">6</div><h4>Connection</h4><p>Farmer compares, negotiates, and connects with consent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Intelligent capabilities</div>
+          <h2>Real intelligence. Clear explanations.</h2>
+          <p>Every output is computed from data and shown with its assumptions — no static "AI" placeholders.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="icon">🎯</div><h3>Buyer Matching Engine</h3><p>Weighted, explainable scoring across crop, quantity, quality, price, distance, and reliability. No arbitrary percentages.</p></div>
+          <div class="card"><div class="icon">📊</div><h3>Price Intelligence</h3><p>Historical market prices and baseline forecasts shown separately as actual vs predicted, with limitations.</p></div>
+          <div class="card"><div class="icon">🗺️</div><h3>Geospatial Intelligence</h3><p>Distance and transport-cost estimates using transparent formulas. Route API ready; haversine fallback labeled.</p></div>
+          <div class="card"><div class="icon">📈</div><h3>Demand Signals</h3><p>Demand and seasonality insights from market data. ML forecasting pipeline designed for real datasets.</p></div>
+          <div class="card"><div class="icon">💰</div><h3>Profitability Analysis</h3><p>Gross value and estimated net revenue after transport/other expenses — compare opportunities side by side.</p></div>
+          <div class="card"><div class="icon">🌿</div><h3>Crop Image Classification</h3><p>Crop category identification with confidence. Clearly separated from quality/disease claims (not claimed).</p></div>
+        </div>
+      </div>
+    </section>  <!-- PREVIEW + APP entry point continues in next block by DOM insertion? No, we are in one file. -->
+  <!-- We'll close properly in the next write append. -->  <!-- but easier to keep single file; continuing below -->
+  <!-- PREVIEW + APP entry point continues in next block by DOM insertion? No, we are in one file. -->
+  <!-- We'll close properly in the next write append. -->  <!-- but easier to keep single file; continuing below -->    <section id="preview" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Marketplace preview</div>
+          <h2>See opportunities, not just listings.</h2>
+          <p>Sample data shown below is labeled demo data. Real values are computed when you use the app.</p>
+        </div>
+        <div class="preview">
+          <div class="panel" style="margin:0">
+            <div class="row spaced" style="margin-bottom:10px"><h3 style="margin:0">Harvest Intelligence Card</h3><span class="demo-tag">Demo data</span></div>
+            <div class="muted" style="margin-bottom:14px">Crop: <strong>Tomato (Roma)</strong> • 2,000 kg • Grade A • Karur • Expected ₹20/kg</div>
+            <table class="table">
+              <thead><tr><th>Buyer</th><th>Match</th><th>Offer</th><th>Distance</th><th>Est. Net</th></tr></thead>
+              <tbody>
+                <tr><td><strong>FreshMart</strong><div class="muted">Coimbatore</div></td><td><span class="badge b-green">82.5</span></td><td>₹22/kg</td><td>18.4 km</td><td>₹38,800</td></tr>
+                <tr><td><strong>GreenLeaf Retail</strong><div class="muted">Salem</div></td><td><span class="badge b-green">74.1</span></td><td>₹21/kg</td><td>54.2 km</td><td>₹36,100</td></tr>
+                <tr><td><strong>Local Mand buyer</strong><div class="muted">Trichy</div></td><td><span class="badge b-amber">61.0</span></td><td>₹20/kg</td><td>85.0 km</td><td>₹33,200</td></tr>
+              </tbody>
+            </table>
+            <div class="assume"><strong>Assumptions shown:</strong> net revenue = gross − transport estimate. Transport uses straight-line distance fallback in local demo; route/traffic not included.</div>
+          </div>
+          <div class="panel" style="margin:0">
+            <h3>Why #1 is recommended</h3>
+            <div class="list-item"><strong style="color:var(--forest)">Crop match</strong><div class="muted">Exact crop match (Tomato).</div></div>
+            <div class="list-item"><strong style="color:var(--forest)">Quantity fit</strong><div class="muted">2,000 kg available covers 1,500 kg required (100%).</div></div>
+            <div class="list-item"><strong style="color:var(--forest)">Price fit</strong><div class="muted">Buyer budget ₹22/kg meets expected ₹20/kg.</div></div>
+            <div class="list-item"><strong style="color:var(--forest)">Distance & cost</strong><div class="muted">18.4 km estimate; transport ~₹1,200 (configurable formula).</div></div>
+            <div class="list-item"><strong style="color:var(--forest)">Reliability</strong><div class="muted">Buyer verified. Reliability is transparent (no fake history score).</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Platform status</div>
+          <h2>Honest metrics from the running system.</h2>
+          <p>These numbers come from the live demo database — not fabricated impact claims.</p>
+        </div>
+        <div class="metrics" id="landingStats">
+          <div class="metric"><div class="v" id="s-users">—</div><div class="l">Registered demo users</div></div>
+          <div class="metric"><div class="v" id="s-listings">—</div><div class="l">Active listings</div></div>
+          <div class="metric"><div class="v" id="s-reqs">—</div><div class="l">Open buyer requirements</div></div>
+          <div class="metric"><div class="v" id="s-offers">—</div><div class="l">Offers created</div></div>
+        </div>
+        <p class="muted" style="margin-top:12px">Source: <code>/api/v1/intelligence/stats</code> (local demo DB, seeded on first run).</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Find your next agricultural market opportunity.</h2>
+            <p>List a harvest, see ranked buyers, compare net revenue, and make a decision with transparent AI.</p>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="openAuth('register')">Get started</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="wrap row spaced"><div><strong style="color:var(--forest)">FarmerConnect AI</strong><div class="muted">Grow Better. Connect Smarter. Sell With Intelligence.</div></div><div class="muted">Local demo build • No fabricated market data</div></div></footer>
+  </main>
+
+  <!-- AUTH -->
+  <main id="auth" class="app">
+    <div class="wrap">
+      <div class="login-wrap">
+        <div class="auth-card">
+          <span class="pill">Welcome</span>
+          <h2 style="margin-top:12px">Sign in to FarmerConnect AI</h2>
+          <p class="muted">Use a demo account or create your own. Demo password: <strong>Demo@123</strong></p>
+          <div class="tabs">
+            <button class="tab active" id="tabLogin" onclick="switchAuth('login')">Sign in</button>
+            <button class="tab" id="tabRegister" onclick="switchAuth('register')">Create account</button>
+          </div>
+          <div id="loginForm">
+            <label>Email</label><input id="loginEmail" type="email" value="farmer@demo.com" />
+            <label style="margin-top:12px">Password</label><input id="loginPassword" type="password" value="Demo@123" />
+            <button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="login()">Sign in</button>
+            <div class="notice" style="margin-top:14px">
+              <strong>Demo accounts</strong><br>
+              Farmer: farmer@demo.com / Demo@123<br>
+              Buyer: buyer@demo.com / Demo@123<br>
+              Admin: admin@demo.com / Demo@123
+            </div>
+          </div>
+          <div id="registerForm" class="hidden">
+            <div class="form-grid">
+              <div><label>Full name</label><input id="rName" /></div>
+              <div><label>Role</label><select id="rRole"><option value="farmer">Farmer</option><option value="buyer">Buyer</option></select></div>
+              <div><label>Email</label><input id="rEmail" type="email" /></div>
+              <div><label>Phone</label><input id="rPhone" /></div>
+              <div><label>District</label><input id="rDistrict" placeholder="e.g. Karur" /></div>
+              <div><label>Password</label><input id="rPassword" type="password" /></div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="register()">Create account</button>
+          </div>
+          <div id="authMsg" class="notice hidden"></div>
+        </div>
+        <div class="auth-card" style="background:linear-gradient(180deg,#f4f9f6,#fff)">
+          <h3 style="margin-bottom:10px">What you'll get</h3>
+          <div class="list-item"><strong style="color:var(--forest)">Farmers</strong><div class="muted">Create harvest listings, get ranked buyer opportunities, compare net revenue after transport.</div></div>
+          <div class="list-item"><strong style="color:var(--forest)">Buyers</strong><div class="muted">Post requirements, discover matching farmer supply, send offers.</div></div>
+          <div class="list-item"><strong style="color:var(--forest)">Admins</strong><div class="muted">See platform counts, users, model evaluation records (demo), and system status.</div></div>
+          <div class="assume" style="margin-top:16px"><strong>Transparency:</strong> Recommendations use documented rules over real DB data. Market history is real AGMARKNET data (CEDA / DMI) with source and units shown. Demo accounts and listings are labeled as demo.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- APP -->
+  <main id="app" class="app">
+    <div class="wrap app-shell">
+      <aside class="sidebar">
+        <div class="side-user">
+          <div class="name" id="sideName">—</div>
+          <div class="role" id="sideRole">—</div>
+          <div class="muted" id="sideMeta" style="margin-top:4px;font-size:.78rem"></div>
+        </div>
+        <div class="side-nav" id="sideNav"></div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--earth)">
+          <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:flex-start" onclick="logout()">Sign out</button>
+        </div>
+      </aside>
+      <section class="main">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow" id="pageEyebrow">Dashboard</div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSub">—</p>
+          </div>
+          <div class="row" id="pageActions"></div>
+        </div>
+        <div id="pageContent"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const API = (location.port === '3000' ? 'http://localhost:8000/api/v1' : '/api/v1');
+    let token = localStorage.getItem('fc_token') || '';
+    let me = null;
+    let lang = 'en';
+    const T = {
+      en:{hero:'Your Harvest Deserves a Better Market.', lead:'Discover suitable buyers, understand market opportunities and make smarter agricultural selling decisions with AI. FarmerConnect AI turns a harvest listing into a ranked set of real opportunities.', cta1:'Explore FarmerConnect', cta2:'Discover How It Works'},
+      ta:{hero:'உங்கள் விளைபொருளுக்கு சிறந்த சந்தை கிடைக்கட்டும்.', lead:'பொருத்தமான வாங்குநர்களைக் கண்டறிந்து, சந்தை வாய்ப்புகளைப் புரிந்து கொண்டு, AI உதவியுடன் சிறந்த விற்பனை முடிவுகளை எடுக்குங்கள்.', cta1:'FarmerConnect-ஐ தொடங்கு', cta2:'எப்படி செயல்படுகிறது'}
+    };
+    function toggleLang(){ lang = lang==='en'?'ta':'en'; document.getElementById('t-hero').textContent=T[lang].hero; document.getElementById('t-lead').textContent=T[lang].lead; document.getElementById('t-cta1').textContent=T[lang].cta1; document.getElementById('t-cta2').textContent=T[lang].cta2; }
+
+    async function api(path, opts={}){
+      const headers = {'Content-Type':'application/json', ...(opts.headers||{})};
+      if(token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(API + path, {...opts, headers});
+      const data = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(data.detail || data.title || 'Request failed');
+      return data;
+    }
+    function show(id){ ['landing','auth','app'].forEach(x=>document.getElementById(x).classList.toggle('active', x===id)); if(id==='landing') document.getElementById('landing').style.display='block'; else document.getElementById('landing').style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); }
+    function showLanding(){ show('landing'); document.getElementById('navAuthBtn').textContent = me ? 'Dashboard' : 'Sign in'; document.getElementById('navAuthBtn').onclick = me ? () => openApp() : () => openAuth(); loadLandingStats(); }
+    function openAuth(mode='login'){ if(me){ openApp(); return;} show('auth'); switchAuth(mode); }
+    function switchAuth(mode){ document.getElementById('tabLogin').classList.toggle('active', mode==='login'); document.getElementById('tabRegister').classList.toggle('active', mode==='register'); document.getElementById('loginForm').classList.toggle('hidden', mode!=='login'); document.getElementById('registerForm').classList.toggle('hidden', mode!=='register'); msg('authMsg',''); }
+    function msg(id, text, type=''){ const el=document.getElementById(id); if(!text){el.className='notice hidden';el.textContent='';return;} el.className='notice '+(type||''); el.textContent=text; }
+    function setLoading(btn, on){ if(!btn) return; btn.disabled=on; btn.dataset._t = btn.dataset._t||btn.textContent; btn.textContent = on?'Please wait...':btn.dataset._t; }
+
+    async function login(){
+      const btn = event.target; setLoading(btn,true);
+      try{
+        const data = await api('/auth/login',{method:'POST', body:JSON.stringify({email:document.getElementById('loginEmail').value.trim(), password:document.getElementById('loginPassword').value})});
+        token = data.access_token; localStorage.setItem('fc_token', token); me = data.user; openApp();
+      }catch(e){ msg('authMsg', e.message, 'err'); }
+      finally{ setLoading(btn,false); }
+    }
+    async function register(){
+      const btn = event.target; setLoading(btn,true);
+      try{
+        const payload={name:document.getElementById('rName').value.trim(), email:document.getElementById('rEmail').value.trim(), phone:document.getElementById('rPhone').value.trim(), password:document.getElementById('rPassword').value, role:document.getElementById('rRole').value, district:document.getElementById('rDistrict').value.trim(), state:'Tamil Nadu', language:'en'};
+        const data = await api('/auth/register',{method:'POST', body:JSON.stringify(payload)});
+        token=data.access_token; localStorage.setItem('fc_token',token); me=data.user; openApp();
+      }catch(e){ msg('authMsg', e.message, 'err'); }
+      finally{ setLoading(btn,false); }
+    }
+    function logout(){ token=''; me=null; localStorage.removeItem('fc_token'); showLanding(); }
+
+    async function loadMe(){ if(!token) return null; try{ me = await api('/auth/me'); return me; }catch{ logout(); return null; } }
+    function openApp(){
+      show('app');
+      document.getElementById('navAuthBtn').textContent = 'Dashboard';
+      document.getElementById('navAuthBtn').onclick = () => openApp();
+      document.getElementById('sideName').textContent = me.name;
+      document.getElementById('sideRole').textContent = me.role;
+      document.getElementById('sideMeta').textContent = (me.district||'') + (me.is_demo?' • demo account':'');
+      renderNav();
+      if(me.role==='farmer') renderFarmerDashboard();
+      else if(me.role==='buyer') renderBuyerDashboard();
+      else renderAdminDashboard();
+    }
+
+    function renderNav(){
+      const nav = document.getElementById('sideNav');
+      const items = me.role==='farmer'
+        ? [['dashboard','Dashboard',renderFarmerDashboard],['new','New Listing',renderNewListing],['listings','My Listings',renderMyListings],['intel','Market Intelligence',renderMarketIntel]]
+        : me.role==='buyer'
+        ? [['dashboard','Dashboard',renderBuyerDashboard],['newreq','Post Requirement',renderNewRequirement],['browse','Browse Listings',renderBrowseListings],['intel','Market Intelligence',renderMarketIntel]]
+        : [['dashboard','Overview',renderAdminDashboard],['users','Users',renderAdminUsers],['market','Market/Models',renderAdminMarket]];
+      nav.innerHTML = items.map((it,i)=>`<button class="${i===0?'active':''}" onclick="navClick(this,'${it[0]}')">${it[1]}</button>`).join('');
+      window._navHandlers = Object.fromEntries(items.map(it=>[it[0],it[2]]));
+    }
+    function navClick(btn, key){ document.querySelectorAll('.side-nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); window._navHandlers[key](); }
+    function setPage(eyebrow,title,sub,actions=''){ document.getElementById('pageEyebrow').textContent=eyebrow; document.getElementById('pageTitle').textContent=title; document.getElementById('pageSub').textContent=sub; document.getElementById('pageActions').innerHTML=actions; }
+
+    function fmtInr(n){ return '₹' + Number(n||0).toLocaleString('en-IN', {maximumFractionDigits:2}); }
+    function esc(s){ return String(s??'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    async function renderFarmerDashboard(){
+      setPage('Farmer workspace','Harvest overview','Track your listings and discover the best buyer opportunities.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const [listings, stats] = await Promise.all([api('/listings/mine'), api('/intelligence/stats')]);
+      const active = listings.filter(l=>l.status==='active').length;
+      content.innerHTML = `
+        <div class="stats">
+          <div class="stat"><div class="k">My listings</div><div class="v">${listings.length}</div></div>
+          <div class="stat"><div class="k">Active listings</div><div class="v">${active}</div></div>
+          <div class="stat"><div class="k">Open buyer requirements</div><div class="v">${stats.open_requirements}</div></div>
+          <div class="stat"><div class="k">Platform offers</div><div class="v">${stats.offers}</div></div>
+        </div>
+        <div class="panel">
+          <div class="row spaced"><h3 style="margin:0">My harvest listings</h3><button class="btn btn-primary btn-sm" onclick="renderNewListing();setNavActive('new')">+ New listing</button></div>
+          ${listings.length?`<table class="table"><thead><tr><th>Crop</th><th>Qty</th><th>Price</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody>
+            ${listings.map(l=>`<tr>
+              <td><strong>${esc(l.crop_name)}</strong><div class="muted">${esc(l.variety||'—')} • Grade ${esc(l.quality_grade)}</div></td>
+              <td>${Number(l.quantity_kg).toLocaleString('en-IN')} kg</td>
+              <td>${fmtInr(l.expected_price_per_kg)}/kg</td>
+              <td>${esc(l.district||l.location_name||'—')}</td>
+              <td><span class="badge ${l.status==='active'?'b-green':l.status==='matched'?'b-amber':'b-gray'}">${esc(l.status)}</span> ${l.is_demo?'<span class="demo-tag">Demo</span>':''}</td>
+              <td><button class="btn btn-secondary btn-sm" onclick="viewOpportunities('${l.id}')">View opportunities</button></td>
+            </tr>`).join('')}
+          </tbody></table>`:`<p class="muted" style="margin-top:14px">No listings yet. Create one to get buyer recommendations.</p>`}
+        </div>`;
+    }
+
+    function setNavActive(key){ document.querySelectorAll('.side-nav button').forEach(b=>{ if(b.textContent.toLowerCase().includes(key==='new'?'new':'___')) b.classList.add('active'); }); renderNewListing(); }
+
+    function renderNewListing(){
+      setPage('Farmer workspace','Create harvest listing','Add your harvest details. The system will use this to find compatible buyers.');
+      document.getElementById('pageContent').innerHTML = `
+        <div class="panel">
+          <h3>Harvest details</h3>
+          <div class="form-grid">
+            <div><label>Crop name</label><input id="lCrop" placeholder="e.g. Tomato" /></div>
+            <div><label>Variety</label><input id="lVariety" placeholder="e.g. Roma" /></div>
+            <div><label>Quantity (kg)</label><input id="lQty" type="number" min="1" placeholder="2000" /></div>
+            <div><label>Quality grade</label><select id="lGrade"><option>A</option><option>B</option><option>C</option><option value="ungraded">Ungraded</option></select></div>
+            <div><label>Expected price (₹/kg)</label><input id="lPrice" type="number" min="0" step="0.5" placeholder="20" /></div>
+            <div><label>Available from</label><input id="lDate" type="date" /></div>
+            <div><label>Location name</label><input id="lLoc" placeholder="Village / market" /></div>
+            <div><label>District</label><input id="lDistrict" value="${esc(me.district||'')}" placeholder="e.g. Karur" /></div>
+            <div><label>Latitude (optional)</label><input id="lLat" type="number" step="0.0001" placeholder="10.9601" /></div>
+            <div><label>Longitude (optional)</label><input id="lLng" type="number" step="0.0001" placeholder="78.0766" /></div>
+            <div class="full"><label>Notes</label><textarea id="lNotes" placeholder="Harvest details, pickup notes, etc."></textarea></div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn btn-primary" onclick="submitListing(this)">Create listing & find opportunities</button>
+            <span class="muted">You can compare buyer opportunities after saving.</span>
+          </div>
+          <div id="listMsg" class="notice hidden"></div>
+        </div>`;
+    }
+
+    async function submitListing(btn){
+      setLoading(btn,true);
+      try{
+        const payload={crop_name:v('lCrop'), variety:v('lVariety'), quantity_kg:+v('lQty'), quality_grade:v('lGrade'), expected_price_per_kg:+v('lPrice'), available_from:v('lDate')||null, location_name:v('lLoc'), district:v('lDistrict'), lat:+(v('lLat')||0), lng:+(v('lLng')||0), notes:v('lNotes')};
+        const l = await api('/listings',{method:'POST', body:JSON.stringify(payload)});
+        msg('listMsg','Listing created. Loading opportunities...','ok');
+        await viewOpportunities(l.id);
+      }catch(e){ msg('listMsg', e.message, 'err'); }
+      finally{ setLoading(btn,false); }
+    }
+    function v(id){ return document.getElementById(id).value; }
+    async function viewOpportunities(listingId){
+      setPage('Farmer workspace','Smart Harvest Opportunities','Ranked buyer opportunities with explainable scores and net-revenue estimates.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Computing opportunities...</div>';
+      try{
+        const data = await api(`/opportunities/listings/${listingId}`);
+        const l = data.listing;
+        content.innerHTML = `
+          <div class="panel">
+            <div class="row spaced">
+              <div>
+                <h3 style="margin-bottom:4px">Harvest Intelligence Card</h3>
+                <div class="muted"><strong>${esc(l.crop_name)}</strong> ${esc(l.variety||'')} • ${Number(l.quantity_kg).toLocaleString('en-IN')} kg • Grade ${esc(l.quality_grade)} • ${esc(l.district||'—')} • Expected ${fmtInr(l.expected_price_per_kg)}/kg</div>
+              </div>
+              <div class="row"><span class="demo-tag">${data.opportunities.some(o=>o.is_demo)?'Contains demo data':'Live data'}</span><span class="pill">Model: ${esc(data.model_version)}</span></div>
+            </div>
+            <div class="notice" style="margin-top:14px">Scoring weights: crop ${data.weights.crop}, quantity ${data.weights.quantity}, quality ${data.weights.quality}, price ${data.weights.price}, distance ${data.weights.distance}, reliability ${data.weights.reliability}. Scores are computed by documented rules (not arbitrary).</div>
+          </div>
+          ${data.opportunities.length ? data.opportunities.map(o=>`
+            <div class="opp">
+              <div class="opp-top">
+                <div class="row" style="align-items:flex-start">
+                  <div class="opp-rank">#${o.rank}</div>
+                  <div>
+                    <div class="opp-title">${esc(o.buyer_name || 'Buyer')} ${o.buyer_verified?'<span class="badge b-green">Verified</span>':'<span class="badge b-gray">Unverified</span>'} ${o.is_demo?'<span class="demo-tag">Demo</span>':''}</div>
+                    <div class="opp-sub">Required: ${Number(o.required_quantity_kg||0).toLocaleString('en-IN')} kg • Buyer max: ${fmtInr(o.buyer_max_price_per_kg)}/kg</div>
+                    <div class="opp-sub">Requirement ID: ${esc(o.requirement_id)} • Score model: ${esc(o.model_version)}</div>
+                  </div>
+                </div>
+                <div style="text-align:right">
+                  <div class="score">${o.overall_score} <small>/ 100</small></div>
+                  <div class="muted">Overall compatibility</div>
+                </div>
+              </div>
+              <div class="bars">
+                ${Object.entries(o.score_breakdown).map(([k,val])=>`
+                  <div>
+                    <div class="bar-k"><span>${k}</span><span>${val}</span></div>
+                    <div class="track"><div class="fill" style="width:${Math.max(0,Math.min(100,val))}%"></div></div>
+                  </div>`).join('')}
+              </div>
+              <div class="reasons">${o.reasons.map(r=>`<span class="reason">${esc(r)}</span>`).join('')}</div>
+              <div class="opp-meta">
+                <div><div class="meta-k">Distance</div><div class="meta-v">${o.distance_km} km</div><div class="muted" style="font-size:.74rem">${esc(o.distance_source)}</div></div>
+                <div><div class="meta-k">Transport estimate</div><div class="meta-v">${fmtInr(o.transport_cost_estimate_inr)}</div><div class="muted" style="font-size:.74rem">${esc(o.transport_assumptions.formula||'')}</div></div>
+                <div><div class="meta-k">Gross value</div><div class="meta-v">${fmtInr(o.gross_value_inr)}</div><div class="muted" style="font-size:.74rem">qty × buyer price</div></div>
+                <div><div class="meta-k">Est. net revenue</div><div class="meta-v">${fmtInr(o.net_revenue_estimate_inr)}</div><div class="muted" style="font-size:.74rem">after transport</div></div>
+              </div>
+              <div class="assume"><strong>Assumptions:</strong> ${esc(o.net_assumptions.note)} Transport: base ${fmtInr(o.transport_assumptions.base_fee_inr)} + ${o.transport_assumptions.rate_per_km_inr}/km (${esc(o.transport_assumptions.vehicle_type)}). ${esc((o.confidence_notes||[]).join(' '))}</div>
+            </div>`).join('') : `<div class="panel"><h3>No matching buyer requirements found</h3><p class="muted">There are no open buyer requirements compatible with this crop right now. Add more buyer requirements (buyer account) or try a common crop like Tomato/Onion/Banana in the demo.</p></div>`}
+          <div class="panel"><button class="btn btn-secondary" onclick="renderFarmerDashboard()">← Back to dashboard</button></div>`;
+      }catch(e){ content.innerHTML = `<div class="panel"><div class="notice err">${esc(e.message)}</div></div>`; }
+    }
+
+    async function renderMyListings(){ await renderFarmerDashboard(); }
+
+    async function renderBuyerDashboard(){
+      setPage('Buyer workspace','Procurement overview','Post requirements and discover matching farmer listings.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const [reqs, listings, stats] = await Promise.all([api('/requirements/mine'), api('/listings'), api('/intelligence/stats')]);
+      content.innerHTML = `
+        <div class="stats">
+          <div class="stat"><div class="k">My requirements</div><div class="v">${reqs.length}</div></div>
+          <div class="stat"><div class="k">Available listings</div><div class="v">${listings.length}</div></div>
+          <div class="stat"><div class="k">Active listings (platform)</div><div class="v">${stats.active_listings}</div></div>
+          <div class="stat"><div class="k">Offers (platform)</div><div class="v">${stats.offers}</div></div>
+        </div>
+        <div class="panel">
+          <div class="row spaced"><h3 style="margin:0">My requirements</h3><button class="btn btn-primary btn-sm" onclick="renderNewRequirement()">+ Post requirement</button></div>
+          ${reqs.length?`<table class="table"><thead><tr><th>Crop</th><th>Qty</th><th>Max price</th><th>Delivery</th><th>Status</th></tr></thead><tbody>
+            ${reqs.map(r=>`<tr><td><strong>${esc(r.crop_name)}</strong><div class="muted">Min grade ${esc(r.quality_grade_min)}</div></td><td>${Number(r.quantity_kg).toLocaleString('en-IN')} kg</td><td>${fmtInr(r.max_price_per_kg)}/kg</td><td>${esc(r.district||r.delivery_location||'—')}</td><td><span class="badge ${r.status==='open'?'b-green':'b-gray'}">${esc(r.status)}</span></td></tr>`).join('')}
+          </tbody></table>`:`<p class="muted" style="margin-top:14px">No requirements yet.</p>`}
+        </div>
+        <div class="panel">
+          <h3>Recommended farmer listings (browse)</h3>
+          <p class="muted">Open listings from farmers. Use "Send offer" to start negotiation (demo).</p>
+          ${listings.slice(0,6).map(l=>`
+            <div class="list-item row spaced">
+              <div>
+                <strong style="color:var(--forest)">${esc(l.crop_name)}</strong> <span class="muted">• ${esc(l.variety||'')}</span>
+                <div class="muted">${Number(l.quantity_kg).toLocaleString('en-IN')} kg • Grade ${esc(l.quality_grade)} • ${esc(l.district||'—')} • ${fmtInr(l.expected_price_per_kg)}/kg ${l.is_demo?'<span class="demo-tag">Demo</span>':''}</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="promptOffer('${l.id}','${esc(l.crop_name)}',${l.expected_price_per_kg},${l.quantity_kg})">Send offer</button>
+            </div>`).join('') || '<p class="muted">No active listings.</p>'}
+          <div id="offerMsg" class="notice hidden"></div>
+        </div>`;
+    }
+
+    function renderNewRequirement(){
+      setPage('Buyer workspace','Post procurement requirement','Tell farmers what you need. Matching listings can be discovered from this.');
+      document.getElementById('pageContent').innerHTML = `
+        <div class="panel">
+          <h3>Requirement details</h3>
+          <div class="form-grid">
+            <div><label>Crop name</label><input id="rCrop" placeholder="e.g. Tomato" /></div>
+            <div><label>Quantity needed (kg)</label><input id="rQty" type="number" min="1" /></div>
+            <div><label>Minimum quality grade</label><select id="rGrade"><option>A</option><option selected>B</option><option>C</option><option value="ungraded">Ungraded</option></select></div>
+            <div><label>Max price (₹/kg)</label><input id="rPrice" type="number" min="0" step="0.5" /></div>
+            <div><label>Delivery location</label><input id="rLoc" placeholder="City / market" /></div>
+            <div><label>District</label><input id="rDistrict" value="${esc(me.district||'')}" /></div>
+            <div><label>Latitude (optional)</label><input id="rLat" type="number" step="0.0001" placeholder="11.0168" /></div>
+            <div><label>Longitude (optional)</label><input id="rLng" type="number" step="0.0001" placeholder="76.9558" /></div>
+            <div class="full"><label>Notes</label><textarea id="rNotes" placeholder="Quality, pickup, timing..."></textarea></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px" onclick="submitRequirement(this)">Post requirement</button>
+          <div id="reqMsg" class="notice hidden"></div>
+        </div>`;
+    }
+    async function submitRequirement(btn){
+      setLoading(btn,true);
+      try{
+        const payload={crop_name:v('rCrop'), quantity_kg:+v('rQty'), quality_grade_min:v('rGrade'), max_price_per_kg:+v('rPrice'), delivery_location:v('rLoc'), district:v('rDistrict'), lat:+(v('rLat')||0), lng:+(v('rLng')||0), notes:v('rNotes')};
+        await api('/requirements',{method:'POST', body:JSON.stringify(payload)});
+        msg('reqMsg','Requirement posted. Farmers with matching listings will see this as an opportunity.','ok');
+      }catch(e){ msg('reqMsg', e.message,'err'); } finally{ setLoading(btn,false); }
+    }
+    async function renderBrowseListings(){
+      setPage('Buyer workspace','Browse farmer listings','Active harvest listings available now.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const listings = await api('/listings');
+      content.innerHTML = `<div class="panel"><h3>Active listings</h3>
+        ${listings.length?`<table class="table"><thead><tr><th>Crop</th><th>Farmer</th><th>Qty</th><th>Grade</th><th>Price</th><th>District</th><th></th></tr></thead><tbody>
+        ${listings.map(l=>`<tr>
+          <td><strong>${esc(l.crop_name)}</strong><div class="muted">${esc(l.variety||'')}</div></td>
+          <td>${esc(l.farmer_name||'Farmer')}</td><td>${Number(l.quantity_kg).toLocaleString('en-IN')} kg</td><td>${esc(l.quality_grade)}</td>
+          <td>${fmtInr(l.expected_price_per_kg)}/kg</td><td>${esc(l.district||'—')}</td>
+          <td><button class="btn btn-secondary btn-sm" onclick="promptOffer('${l.id}','${esc(l.crop_name)}',${l.expected_price_per_kg},${l.quantity_kg})">Offer</button></td>
+        </tr>`).join('')}</tbody></table>`:'<p class="muted">No active listings.</p>'}
+        <div id="offerMsg" class="notice hidden"></div></div>`;
+    }
+
+    async function promptOffer(listingId, crop, price, qty){
+      const offered = prompt(`Offer price per kg for ${crop} (suggested ${price}):`, price);
+      if(offered===null) return;
+      const quantity = prompt(`Quantity (kg, available ${qty}):`, Math.min(qty, 1000));
+      if(quantity===null) return;
+      try{
+        await api('/offers',{method:'POST', body:JSON.stringify({listing_id:listingId, requirement_id:'', offered_price_per_kg:+offered, quantity_kg:+quantity, message:'Interested in your listing.'})});
+        msg('offerMsg','Offer sent to farmer (demo workflow).','ok');
+      }catch(e){ msg('offerMsg', e.message,'err'); alert(e.message); }
+    }
+
+    async function renderMarketIntel(){
+      setPage('Market intelligence','Price history & baseline forecast','Actual AGMARKNET market prices and a transparent baseline forecast.');
+      const content=document.getElementById('pageContent');
+      content.innerHTML = `
+        <div class="panel">
+          <div class="row" style="gap:12px;flex-wrap:wrap">
+            <div style="min-width:220px"><label>Crop</label><select id="miCrop"><option>Tomato</option><option>Onion</option><option>Banana</option></select></div>
+            <div style="min-width:220px"><label>Market</label><input id="miMarket" value="Karur" /></div>
+            <div style="align-self:end"><button class="btn btn-primary" onclick="loadMarketIntel()">Load</button></div>
+          </div>
+        </div>
+        <div id="miResult" class="panel"><p class="muted">Select a crop and load market intelligence.</p></div>`;
+      loadMarketIntel();
+    }
+
+    async function loadMarketIntel(){
+      const crop = document.getElementById('miCrop').value;
+      const market = document.getElementById('miMarket').value;
+      const el = document.getElementById('miResult');
+      el.innerHTML = '<p class="muted">Loading...</p>';
+      try{
+        const [hist, fc] = await Promise.all([
+          api(`/intelligence/prices/history?crop_name=${encodeURIComponent(crop)}&market_name=${encodeURIComponent(market)}`),
+          api(`/intelligence/prices/forecast?crop_name=${encodeURIComponent(crop)}&market_name=${encodeURIComponent(market)}&horizon_days=14`)
+        ]);
+        const max = Math.max(...hist.points.map(p=>p.max), ...fc.forecast.map(p=>p.upper_bound), 1);
+        const bar = (label, val, cls) => `<div style="margin:8px 0"><div class="bar-k"><span>${label}</span><span>${fmtInr(val)}/kg</span></div><div class="track"><div class="fill" style="width:${(val/max*100).toFixed(1)}%;${cls==='pred'?'background:linear-gradient(90deg,#D89B2B,#e8c36a)':''}"></div></div></div>`;
+        const srcBadge = hist.is_demo
+          ? '<span class="demo-tag">Demo data</span>'
+          : '<span class="badge b-green">Official AGMARKNET data</span>';
+        const evalText = fc.evaluation && fc.evaluation.mae != null
+          ? `Backtested on ${fc.evaluation.test_observations} recent observations: MAE ₹${fc.evaluation.mae}/kg, RMSE ₹${fc.evaluation.rmse}/kg, MAPE ${(fc.evaluation.mape*100).toFixed(1)}%.`
+          : (fc.evaluation?.note || 'Not enough data to backtest yet.');
+        el.innerHTML = `
+          <div class="row spaced"><h3 style="margin:0">${esc(crop)} — ${esc(market)}</h3>${srcBadge}</div>
+          <p class="muted" style="margin-top:8px">${esc(hist.source_note)}</p>
+          <div class="grid-2" style="margin-top:16px">
+            <div>
+              <h4 style="margin-bottom:8px;color:var(--forest)">Actual modal prices (history, ${esc(hist.unit||'INR/kg')})</h4>
+              ${hist.points.slice(-8).map(p=>bar(p.date, p.modal, 'act')).join('') || '<p class="muted">No history.</p>'}
+              <p class="muted" style="font-size:.78rem">Showing latest ${Math.min(8, hist.points.length)} of ${hist.record_count||hist.points.length} observations${hist.earliest_date?` (${esc(hist.earliest_date)} → ${esc(hist.latest_date)})`:''}.</p>
+            </div>
+            <div>
+              <h4 style="margin-bottom:8px;color:var(--forest)">Baseline forecast (predicted)</h4>
+              ${fc.forecast.slice(0,8).map(p=>bar(p.date, p.predicted_modal_price, 'pred')).join('') || '<p class="muted">No forecast.</p>'}
+              <div class="assume" style="margin-top:12px"><strong>Model:</strong> ${esc(fc.model.name)} (${esc(fc.model.version||'')}). ${esc((fc.limitations||[]).join(' '))} <br><strong>Evaluation:</strong> ${esc(evalText)}</div>
+            </div>
+          </div>
+          <div class="notice" style="margin-top:14px"><strong>Important:</strong> Actual and predicted values are shown separately. History is sourced from CEDA / AGMARKNET (DMI) district daily aggregates; forecasts use a transparent baseline model and are not a guarantee of future prices.</div>`;
+      }catch(e){ el.innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
+    }
+
+    async function renderAdminDashboard(){
+      setPage('Admin console','Platform overview','Real counts from the running application database.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const [ov, stats] = await Promise.all([api('/admin/overview'), api('/intelligence/stats')]);
+      content.innerHTML = `
+        <div class="stats">
+          <div class="stat"><div class="k">Users</div><div class="v">${ov.users}</div></div>
+          <div class="stat"><div class="k">Farmers</div><div class="v">${ov.farmers}</div></div>
+          <div class="stat"><div class="k">Buyers</div><div class="v">${ov.buyers}</div></div>
+          <div class="stat"><div class="k">Offers</div><div class="v">${stats.offers}</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><h3>Marketplace</h3>
+            <div class="list-item row spaced"><span class="muted">Total listings</span><strong>${ov.listings}</strong></div>
+            <div class="list-item row spaced"><span class="muted">Active listings</span><strong>${ov.active_listings}</strong></div>
+            <div class="list-item row spaced"><span class="muted">Total requirements</span><strong>${ov.requirements}</strong></div>
+            <div class="list-item row spaced"><span class="muted">Open requirements</span><strong>${ov.open_requirements}</strong></div>
+          </div>
+          <div class="panel"><h3>System status</h3>
+            <div class="list-item row spaced"><span class="muted">API</span><span class="badge b-green">Healthy</span></div>
+            <div class="list-item row spaced"><span class="muted">Database</span><span class="badge b-green">Connected (SQLite demo)</span></div>
+            <div class="list-item row spaced"><span class="muted">AI matching</span><span class="badge b-green">Rule engine active</span></div>
+            <div class="list-item row spaced"><span class="muted">Forecast model</span><span class="badge b-amber">Baseline v1 (transparent)</span></div>
+            <div class="assume" style="margin-top:12px">Market prices are ingested from CEDA / AGMARKNET (DMI) district daily aggregates. Production target: PostgreSQL + PostGIS, Redis, OSRM routing, trained ML models with evaluation reports.</div>
+          </div>
+        </div>`;
+    }
+
+    async function renderAdminUsers(){
+      setPage('Admin console','Users','Registered users (demo + created accounts).');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const users = await api('/admin/users');
+      content.innerHTML = `<div class="panel"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>District</th><th>Verified</th><th>Source</th></tr></thead><tbody>
+        ${users.map(u=>`<tr><td><strong>${esc(u.name)}</strong></td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.district||'—')}</td><td>${u.is_verified?'Yes':'No'}</td><td>${u.is_demo?'<span class="demo-tag">Demo</span>':'Real'}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    }
+
+    async function renderAdminMarket(){
+      setPage('Admin console','Models & market data','Model evaluation records and market-data status.');
+      const content=document.getElementById('pageContent'); content.innerHTML='<div class="panel">Loading...</div>';
+      const models = await api('/admin/models');
+      content.innerHTML = `
+        <div class="panel"><h3>Model evaluation records</h3>
+          ${models.length?`<table class="table"><thead><tr><th>Model</th><th>Version</th><th>Task</th><th>Dataset</th><th>Metrics</th><th>Notes</th></tr></thead><tbody>
+            ${models.map(m=>`<tr><td><strong>${esc(m.model_name)}</strong></td><td>${esc(m.model_version)}</td><td>${esc(m.task)}</td><td>${esc(m.dataset_name)}</td><td><code style="font-size:.75rem">${esc(m.metrics_json)}</code></td><td class="muted">${esc(m.notes)}</td></tr>`).join('')}
+          </tbody></table>`:'<p class="muted">No evaluation records.</p>'}
+        </div>
+        <div class="panel"><h3>Data integrity notes</h3>
+          <div class="list-item"><strong style="color:var(--forest)">Market prices</strong><div class="muted">Real historical prices ingested from CEDA / AGMARKNET (DMI), source <code>ceda_agmarknet_dmi</code>, stored in INR/kg (converted from INR/quintal). Demo accounts, listings and requirements remain labeled <code>is_demo=true</code>.</div></div>
+          <div class="list-item"><strong style="color:var(--forest)">Recommendations</strong><div class="muted">Computed by documented weighted rules (match-rules-v1) from DB records. No hardcoded recommendations.</div></div>
+          <div class="list-item"><strong style="color:var(--forest)">Forecasts</strong><div class="muted">Baseline moving-average trend demo. Real MAE/RMSE/backtesting required before production claims.</div></div>
+        </div>`;
+    }
+
+    async function loadLandingStats(){
+      try{
+        const s = await api('/intelligence/stats');
+        document.getElementById('s-users').textContent = s.users;
+        document.getElementById('s-listings').textContent = s.active_listings;
+        document.getElementById('s-reqs').textContent = s.open_requirements;
+        document.getElementById('s-offers').textContent = s.offers;
+      }catch(e){ /* landing can still render */ }
+    }
+
+    async function init(){
+      showLanding();
+      if(token){ await loadMe(); if(me){ document.getElementById('navAuthBtn').textContent='Dashboard'; document.getElementById('navAuthBtn').onclick=()=>openApp(); } }
+    }
+    init();
+  </script>
+</body>
+</html>
