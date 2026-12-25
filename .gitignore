@@ -33,3 +33,4 @@ uploads/
 storage/
 *.log
 infra/cloudflared.exe
+/project
